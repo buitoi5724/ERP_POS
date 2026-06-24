@@ -1,5 +1,10 @@
 package com.hkt.erp_pos.ui.login;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
+import org.springframework.stereotype.Component;
+import com.hkt.erp_pos.model.User;
+import com.hkt.erp_pos.common.SceneManager;
 import com.hkt.erp_pos.common.View;
 import com.hkt.erp_pos.enums.Role;
 import com.hkt.erp_pos.service.AuthService;
@@ -7,6 +12,7 @@ import com.hkt.erp_pos.service.AuthService;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -15,9 +21,17 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-
+import com.hkt.erp_pos.common.SceneManager;
+import com.hkt.erp_pos.ui.login.LoginView;
+@Component
 public class RegisterView implements View {
-
+	
+	@Autowired
+	private AuthService authService;
+	
+	@Autowired
+	private SceneManager sceneManager;
+	
 	@Override
 	public void show(Stage stage) {
 
@@ -119,8 +133,6 @@ public class RegisterView implements View {
 
 		root.getChildren().addAll(companyLabel, subTitleLabel, card);
 
-		AuthService authService = new AuthService();
-
 		// Register
 		registerButton.setOnAction(e -> {
 
@@ -145,19 +157,20 @@ public class RegisterView implements View {
 			}
 
 			boolean result = authService.register(username, password, Role.STAFF);
-
 			if (!result) {
 
-				messageLabel.setStyle("-fx-text-fill:red;");
+			    messageLabel.setStyle("-fx-text-fill:red;");
+			    messageLabel.setText("Tài khoản đã tồn tại");
 
-				messageLabel.setText("Tài khoản đã tồn tại");
-
-				return;
+			    return;
 			}
 
-			messageLabel.setText("Đăng ký thành công");
+			Alert alert = new Alert(Alert.AlertType.INFORMATION);
+			alert.setHeaderText(null);
+			alert.setContentText("Đăng ký thành công");
+			alert.showAndWait();
 
-			new LoginView().show(stage);
+			sceneManager.switchScene(LoginView.class);
 		});
 
 		// Reset
@@ -172,13 +185,12 @@ public class RegisterView implements View {
 
 		// Back
 		backButton.setOnAction(e -> {
-
-			new LoginView().show(stage);
+		    sceneManager.switchScene(LoginView.class);
 		});
 
 		Scene scene = new Scene(root);
 		
-scene.getStylesheets().add(getClass().getResource("/styles/RegisterView.css").toExternalForm()
+		scene.getStylesheets().add(getClass().getResource("/styles/RegisterView.css").toExternalForm()
 		);
 		stage.setTitle("HKT ERP POS - Register");
 		stage.setScene(scene);

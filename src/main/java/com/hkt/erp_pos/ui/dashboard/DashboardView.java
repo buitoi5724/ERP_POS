@@ -1,7 +1,12 @@
 package com.hkt.erp_pos.ui.dashboard;
 
-import com.hkt.erp_pos.common.Session;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import com.hkt.erp_pos.common.View;
 import com.hkt.erp_pos.enums.Role;
+import com.hkt.erp_pos.model.User;
+import com.hkt.erp_pos.security.CurrentUserService;
 
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -10,54 +15,50 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-public class DashboardView {
+@Component
+public class DashboardView implements View {
 
-    public Scene getScene(Stage stage) {
+    @Autowired
+    private CurrentUserService currentUserService;
 
-        Label title =
-                new Label("Dashboard ERP POS");
+    @Override
+    public void show(Stage stage) {
 
-        Label userInfo =
-                new Label(
-                        "Xin chào: "
-                        + Session.getCurrentUser()
-                                .getUsername()
-                );
+        User currentUser = currentUserService.getCurrentUser();
 
-        Button btnProduct =
-                new Button("Product");
+        Label title = new Label("Dashboard ERP POS");
 
-        Button btnCategory =
-                new Button("Category");
+        Label userInfo = new Label(
+                "Xin chào: " + currentUser.getUsername());
 
-        Button btnCustomer =
-                new Button("Customer");
+        Button btnProduct = new Button("Product");
 
-        Button btnReport =
-                new Button("Report");
+        Button btnCategory = new Button("Category");
 
-        // PHÂN QUYỀN
-        if (Session.getCurrentUser()
-                .getRole() == Role.STAFF) {
+        Button btnCustomer = new Button("Customer");
+
+        Button btnReport = new Button("Report");
+
+        // Phân quyền
+        if (currentUser.getRole() == Role.STAFF) {
 
             btnReport.setVisible(false);
         }
 
-        VBox root =
-                new VBox(
-                        15,
-                        title,
-                        userInfo,
-                        btnProduct,
-                        btnCategory,
-                        btnCustomer,
-                        btnReport
-                );
+        VBox root = new VBox(
+                15,
+                title,
+                userInfo,
+                btnProduct,
+                btnCategory,
+                btnCustomer,
+                btnReport);
 
-        root.setAlignment(
-                Pos.CENTER
-        );
+        root.setAlignment(Pos.CENTER);
 
-        return new Scene( root );
+        Scene scene = new Scene(root);
+
+        stage.setScene(scene);
+        stage.show();
     }
 }

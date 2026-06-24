@@ -1,151 +1,144 @@
 package com.hkt.erp_pos.ui.login;
 
-import com.hkt.erp_pos.common.Session;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.stereotype.Component;
+
+import com.hkt.erp_pos.common.SceneManager;
 import com.hkt.erp_pos.common.View;
 import com.hkt.erp_pos.enums.Role;
 import com.hkt.erp_pos.model.User;
+import com.hkt.erp_pos.security.CustomUserDetails;
 import com.hkt.erp_pos.service.AuthService;
 import com.hkt.erp_pos.ui.dashboard.DashboardView;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+@Component
 public class LoginView implements View {
 
-	@Override
-	public void show(Stage stage) {
+    @Autowired
+    private AuthService authService;
 
-		// Logo / Company Name
-		Label companyLabel = new Label("HKT ERP POS");
+    @Autowired
+    private SceneManager sceneManager;
 
-		companyLabel.getStyleClass().add("company-title");
+    @Override
+    public void show(Stage stage) {
 
-		Label loginLabel = new Label("ĐĂNG NHẬP HỆ THỐNG");
+        Label companyLabel = new Label("HKT ERP POS");
+        companyLabel.getStyleClass().add("company-title");
 
-		loginLabel.getStyleClass().add("login-title");
+        Label loginLabel = new Label("ĐĂNG NHẬP HỆ THỐNG");
+        loginLabel.getStyleClass().add("login-title");
 
-		// Form
-		Label usernameLabel = new Label("Tài khoản:");
+        Label usernameLabel = new Label("Tài khoản:");
+        Label passwordLabel = new Label("Mật khẩu:");
 
-		Label passwordLabel = new Label("Mật khẩu:");
+        TextField usernameField = new TextField();
+        usernameField.setPromptText("Nhập tài khoản");
 
-		TextField usernameField = new TextField();
+        PasswordField passwordField = new PasswordField();
+        passwordField.setPromptText("Nhập mật khẩu");
 
-		usernameField.setPromptText("Nhập tài khoản");
+        Label messageLabel = new Label();
+        messageLabel.getStyleClass().add("error-label");
 
-		PasswordField passwordField = new PasswordField();
+        GridPane form = new GridPane();
+        form.setHgap(10);
+        form.setVgap(15);
+        form.setAlignment(Pos.CENTER);
 
-		passwordField.setPromptText("Nhập mật khẩu");
+        form.add(usernameLabel, 0, 0);
+        form.add(usernameField, 1, 0);
 
-		Label messageLabel = new Label();
+        form.add(passwordLabel, 0, 1);
+        form.add(passwordField, 1, 1);
 
-		messageLabel.getStyleClass().add("error-label");
+        Button loginButton = new Button("Đăng nhập");
+        Button registerButton = new Button("Đăng ký");
+        Button forgotPasswordButton = new Button("Quên mật khẩu?");
 
-		GridPane form = new GridPane();
+        HBox buttonBox = new HBox(10);
+        buttonBox.setAlignment(Pos.CENTER);
+        buttonBox.getChildren().addAll(loginButton, registerButton, forgotPasswordButton);
 
-		form.setHgap(10);
-		form.setVgap(15);
-		form.setAlignment(Pos.CENTER);
+        loginButton.setOnAction(e -> {
 
-		form.add(usernameLabel, 0, 0);
-		form.add(usernameField, 1, 0);
+            User user = login(usernameField, passwordField);
 
-		form.add(passwordLabel, 0, 1);
-		form.add(passwordField, 1, 1);
+            if (user == null) {
+                messageLabel.setText("Sai tài khoản hoặc mật khẩu");
+                return;
+            }
 
-		// Buttons
-		Button loginButton = new Button("Đăng nhập");
+            if (user.getRole() == Role.ADMIN) {
+                System.out.println("Đăng nhập ADMIN");
+            } else if (user.getRole() == Role.STAFF) {
+                System.out.println("Đăng nhập STAFF");
+            }
 
-		Button registerButton = new Button("Đăng ký");
-		
-		Button btnForgotPassword = new Button("Quên mật khẩu?");
-		
-		HBox buttonBox = new HBox(10);
+            sceneManager.switchScene(DashboardView.class);
+        });
 
-		buttonBox.setAlignment(Pos.CENTER);
+        registerButton.setOnAction(e -> {
+            sceneManager.switchScene(RegisterView.class);
+        });
 
-		buttonBox.getChildren().addAll(loginButton, registerButton,btnForgotPassword);
+        forgotPasswordButton.setOnAction(e -> {
+            sceneManager.switchScene(ForgotPasswordView.class);
+        });
 
-		AuthService authService = new AuthService();
+        VBox root = new VBox(20);
+        root.setAlignment(Pos.CENTER);
+        root.setPadding(new Insets(30));
 
-		// Login
-		loginButton.setOnAction(e -> {
+        root.getChildren().addAll(
+                companyLabel,
+                loginLabel,
+                form,
+                buttonBox,
+                messageLabel);
 
-			String username = usernameField.getText();
+        Scene scene = new Scene(root);
 
-			String password = passwordField.getText();
+        scene.getStylesheets().add(
+                getClass()
+                        .getResource("/styles/LoginView.css")
+                        .toExternalForm());
 
-			User user = authService.login(username, password);
+        stage.setTitle("ERP POS Login");
+        stage.setScene(scene);
+        stage.show();
+    }
 
-			if (user == null) {
-				messageLabel.setText("Sai tài khoản hoặc mật khẩu");
-				return;
-			}
-			Session.setCurrentUser(user);    
-			// Phân quyền
-			if (user.getRole() == Role.ADMIN) {
+    private User login(TextField txtUsername, TextField txtPassword) {
 
-				System.out.println("Đăng nhập ADMIN");
+        try {
 
-			} else if (user.getRole() == Role.STAFF) {
+            User user = authService.login(
+                    txtUsername.getText(),
+                    txtPassword.getText()
+            );
 
-				System.out.println("Đăng nhập STAFF"); 
-			}
+            return user;
 
-			DashboardView dashboardView = new DashboardView();
+        } catch (AuthenticationException e) {
 
-			stage.setScene(dashboardView.getScene(stage));
-		});
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText(null);
+            alert.setContentText("Sai tài khoản hoặc mật khẩu");
+            alert.show();
 
-		// Register
-		registerButton.setOnAction(e -> {
-
-			View registerView = new RegisterView();
-
-			registerView.show(stage);
-		});
-
-		
-		btnForgotPassword.setOnAction(e -> {
-			
-			View forgotPasswordView = new  ForgotPasswordView ();
-			forgotPasswordView.show(stage); 
-		});
-		VBox root = new VBox(20);
-
-		root.setAlignment(Pos.CENTER);
-
-		root.setPadding(new Insets(30));
-
-		root.getChildren().addAll(
-			    companyLabel,
-			    loginLabel,
-			    form,
-			    buttonBox,
-			    messageLabel
-			);
-
-		Scene scene = new Scene(root);
-
-		scene.getStylesheets().add(
-		    getClass()
-		        .getResource("/styles/LoginView.css")
-		        .toExternalForm()
-		);
-
-		stage.setTitle("ERP POS Login");
-		stage.setScene(scene);
-		stage.show();
-	}
-
-
+            return null;
+        }
+    }
 }
