@@ -1,0 +1,103 @@
+/* =========================================================
+   PRODUCT VIEW
+========================================================= */
+
+.product-root {
+
+    -fx-background-color: #f4f7fc;
+
+    -fx-padding: 18;
+
+    -fx-spacing: 15;
+}
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.product-topbar {
+
+    -fx-background-color: white;
+
+    -fx-background-radius: 15;
+
+    -fx-border-color: #e5e7eb;
+
+    -fx-border-radius: 15;
+
+    -fx-padding: 15;
+
+    -fx-spacing: 15;
+
+    -fx-effect: dropshadow(gaussian,
+            rgba(0,0,0,0.08),
+            12,
+            0,
+            0,
+            3);
+}
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.product-back-btn {
+
+    -fx-background-color: white;
+
+    -fx-border-color: #2563eb;
+
+    -fx-border-radius: 10;
+
+    -fx-background-radius: 10;
+
+    -fx-text-fill: #2563eb;
+
+    -fx-font-size: 14px;
+
+    -fx-font-weight: bold;
+
+    -fx-padding: 10 22;
+
+    -fx-cursor: hand;
+}
+
+.product-back-btn:hover {
+
+    -fx-background-color: #2563eb;
+
+    -fx-text-fill: white;
+}
+
+.product-back-btn:pressed {
+
+    -fx-background-color: #1d4ed8;
+}
+
+/* =========================================================
+   BORDERPANE
+========================================================= */
+
+.product-root > .center {
+
+    -fx-padding: 12 10 0 0;
+}
+
+.product-root > .right {
+
+    -fx-padding: 12 0 0 15;
+}
+
+/* =========================================================
+   SPLIT LOOK
+========================================================= */
+
+.product-table {
+
+    -fx-background-color: transparent;
+}
+
+.product-detail {
+
+    -fx-background-color: transparent;
+}

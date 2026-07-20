@@ -6,12 +6,14 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Component;
 
 import com.hkt.erp_pos.common.SceneManager;
+import com.hkt.erp_pos.common.Session;
 import com.hkt.erp_pos.common.View;
 import com.hkt.erp_pos.enums.Role;
 import com.hkt.erp_pos.model.User;
 import com.hkt.erp_pos.security.CustomUserDetails;
 import com.hkt.erp_pos.service.AuthService;
-import com.hkt.erp_pos.ui.dashboard.DashboardView;
+import com.hkt.erp_pos.ui.MainView;
+//import com.hkt.erp_pos.ui.dashboard.DashboardView;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -79,14 +81,15 @@ public class LoginView implements View {
                 messageLabel.setText("Sai tài khoản hoặc mật khẩu");
                 return;
             }
-
+            Session.setCurrentUser(user);
+            System.out.println("Current Login User: " + Session.getCurrentUser().getUsername());
             if (user.getRole() == Role.ADMIN) {
                 System.out.println("Đăng nhập ADMIN");
             } else if (user.getRole() == Role.STAFF) {
                 System.out.println("Đăng nhập STAFF");
             }
 
-            sceneManager.switchScene(DashboardView.class);
+            sceneManager.switchScene(MainView.class);
         });
 
         registerButton.setOnAction(e -> {

@@ -1,0 +1,202 @@
+/* =====================================================
+   ERP SIDEBAR
+===================================================== */
+.erp-sidebar{
+    -fx-background-color: linear-gradient(to bottom,#1f2937,#111827);
+    -fx-pref-width:220;
+    -fx-padding:12;
+    -fx-spacing:6;
+}
+
+/* =====================================================
+   USER CARD
+===================================================== */
+.erp-sidebar-user{
+    -fx-background-color: rgba(255,255,255,.08);
+    -fx-background-radius:10;
+    -fx-padding:12;
+}
+
+.erp-sidebar-user .label{
+    -fx-text-fill:white;
+}
+
+.erp-sidebar-user .label:first-child{
+    -fx-font-size:15px;
+    -fx-font-weight:bold;
+}
+
+/* =====================================================
+   MENU HEADER
+===================================================== */
+.erp-sidebar-header{
+
+    -fx-background-color:transparent;
+
+    -fx-text-fill:white;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:bold;
+
+    -fx-background-radius:8;
+
+    -fx-padding:10 14;
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-cursor:hand;
+
+    -fx-border-width:0;
+
+    -fx-focus-color:transparent;
+
+    -fx-faint-focus-color:transparent;
+}
+
+.erp-sidebar-header:hover{
+
+    -fx-background-color:#374151;
+}
+
+.erp-sidebar-header:pressed{
+
+    -fx-background-color:#4b5563;
+}
+
+/* =====================================================
+   MENU ITEM
+===================================================== */
+.erp-sidebar-item{
+
+    -fx-background-color:transparent;
+
+    -fx-text-fill:#d1d5db;
+
+    -fx-font-size:13px;
+
+    -fx-background-radius:8;
+
+    -fx-padding:10 14;
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-cursor:hand;
+
+    -fx-border-width:0;
+
+    -fx-focus-color:transparent;
+
+    -fx-faint-focus-color:transparent;
+}
+
+.erp-sidebar-item:hover{
+
+    -fx-background-color:#374151;
+
+    -fx-text-fill:white;
+}
+
+.erp-sidebar-item:pressed{
+
+    -fx-background-color:#4b5563;
+}
+
+/* =====================================================
+   SUB MENU CONTAINER
+===================================================== */
+.erp-sidebar-submenu{
+
+    -fx-spacing:3;
+}
+
+/* =====================================================
+   SUB MENU ITEM
+===================================================== */
+.erp-sidebar-subitem{
+
+    -fx-background-color:transparent;
+
+    -fx-text-fill:#cbd5e1;
+
+    -fx-font-size:12px;
+
+    -fx-background-radius:8;
+
+    -fx-padding:8 14 8 34;
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-cursor:hand;
+
+    -fx-border-width:0;
+
+    -fx-focus-color:transparent;
+
+    -fx-faint-focus-color:transparent;
+}
+
+.erp-sidebar-subitem:hover{
+
+    -fx-background-color:#374151;
+
+    -fx-text-fill:white;
+}
+
+.erp-sidebar-subitem:pressed{
+
+    -fx-background-color:#4b5563;
+}
+
+/* =====================================================
+   ACTIVE
+===================================================== */
+.erp-sidebar-active{
+
+    -fx-background-color:#2563eb;
+
+    -fx-text-fill:white;
+
+    -fx-font-weight:bold;
+
+    -fx-background-radius:8;
+}
+
+.erp-sidebar-active:hover{
+
+    -fx-background-color:#1d4ed8;
+}
+
+/* =====================================================
+   REMOVE FOCUS
+===================================================== */
+.erp-sidebar-header:focused,
+.erp-sidebar-item:focused,
+.erp-sidebar-subitem:focused{
+
+    -fx-focus-color:transparent;
+
+    -fx-faint-focus-color:transparent;
+
+    -fx-border-width:0;
+}
+
+/* =====================================================
+   SCROLL BAR
+===================================================== */
+.scroll-bar:vertical{
+
+    -fx-background-color:transparent;
+}
+
+.scroll-bar .thumb{
+
+    -fx-background-color:#4b5563;
+
+    -fx-background-radius:20;
+}
+
+.scroll-bar .track{
+
+    -fx-background-color:transparent;
+}

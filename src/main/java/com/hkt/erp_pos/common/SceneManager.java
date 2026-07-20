@@ -17,7 +17,9 @@ import javafx.stage.Stage;
 	            View view = context.getBean(viewClass);
 	            view.show(stage);
 	        } catch (Exception e) {
-	            e.printStackTrace(); // ⭐ quan trọng nhất
+	            e.printStackTrace(); 
 	        }
+	        
 	    }
+	    
 	}

@@ -1,0 +1,164 @@
+/* =====================================================
+   PRODUCT DETAIL PANE
+===================================================== */
+
+.product-detail-pane{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:16;
+
+    -fx-border-radius:16;
+
+    -fx-border-color:#e5e7eb;
+
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,.08),12,0,0,4);
+
+    -fx-padding:20;
+}
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.detail-title{
+
+    -fx-font-size:24px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#1e293b;
+}
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.detail-image-box{
+
+    -fx-background-color:#f8fafc;
+
+    -fx-background-radius:14;
+
+    -fx-border-color:#e2e8f0;
+
+    -fx-border-radius:14;
+
+    -fx-padding:20;
+}
+
+.detail-image-box .image-view{
+
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,.15),10,0,0,2);
+}
+
+/* =====================================================
+   INFO GRID
+===================================================== */
+
+.detail-grid{
+
+    -fx-padding:10;
+}
+
+/* Label trái */
+
+.detail-label{
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#64748b;
+}
+
+/* Value */
+
+.detail-value{
+
+    -fx-font-size:14px;
+
+    -fx-text-fill:#111827;
+}
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
+.detail-scroll{
+
+    -fx-background:white;
+
+    -fx-background-color:white;
+
+    -fx-border-width:0;
+}
+
+.detail-scroll>.viewport{
+
+    -fx-background-color:white;
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.detail-edit-btn{
+
+    -fx-background-color:#2563eb;
+
+    -fx-background-radius:10;
+
+    -fx-text-fill:white;
+
+    -fx-font-weight:bold;
+
+    -fx-cursor:hand;
+
+    -fx-pref-height:38;
+}
+
+.detail-edit-btn:hover{
+
+    -fx-background-color:#1d4ed8;
+}
+
+.detail-delete-btn{
+
+    -fx-background-color:#ef4444;
+
+    -fx-background-radius:10;
+
+    -fx-text-fill:white;
+
+    -fx-font-weight:bold;
+
+    -fx-cursor:hand;
+
+    -fx-pref-height:38;
+}
+
+.detail-delete-btn:hover{
+
+    -fx-background-color:#dc2626;
+}
+
+.detail-history-btn{
+
+    -fx-background-color:#64748b;
+
+    -fx-background-radius:10;
+
+    -fx-text-fill:white;
+
+    -fx-font-weight:bold;
+
+    -fx-cursor:hand;
+
+    -fx-pref-height:38;
+}
+
+.detail-history-btn:hover{
+
+    -fx-background-color:#475569;
+}

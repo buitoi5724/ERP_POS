@@ -1,0 +1,159 @@
+/* ==========================================================
+   PRODUCT TOOLBAR
+========================================================== */
+
+.product-toolbar{
+
+    -fx-alignment:CENTER_LEFT;
+
+    -fx-spacing:12;
+
+    -fx-padding:15;
+
+    -fx-background-color:transparent;
+}
+
+/* ==========================================================
+   SEARCH TEXTFIELD
+========================================================== */
+
+.product-toolbar .text-field{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:10;
+
+    -fx-border-radius:10;
+
+    -fx-border-color:#dbe2ea;
+
+    -fx-border-width:1;
+
+    -fx-font-size:13px;
+
+    -fx-padding:9 12;
+
+    -fx-prompt-text-fill:#94a3b8;
+}
+
+.product-toolbar .text-field:hover{
+
+    -fx-border-color:#93c5fd;
+}
+
+.product-toolbar .text-field:focused{
+
+    -fx-border-color:#2563eb;
+
+    -fx-background-insets:0;
+}
+
+/* ==========================================================
+   COMBOBOX
+========================================================== */
+
+.product-toolbar .combo-box{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:10;
+
+    -fx-border-radius:10;
+
+    -fx-border-color:#dbe2ea;
+
+    -fx-font-size:13px;
+
+    -fx-cursor:hand;
+}
+
+.product-toolbar .combo-box:hover{
+
+    -fx-border-color:#93c5fd;
+}
+
+.product-toolbar .combo-box:focused{
+
+    -fx-border-color:#2563eb;
+}
+
+/* vùng hiển thị */
+
+.product-toolbar .combo-box .list-cell{
+
+    -fx-padding:8 10;
+
+    -fx-text-fill:#334155;
+}
+
+/* popup */
+
+.product-toolbar .combo-box-popup .list-view{
+
+    -fx-background-color:white;
+
+    -fx-border-color:#dbe2ea;
+
+    -fx-background-radius:8;
+
+    -fx-border-radius:8;
+}
+
+.product-toolbar .combo-box-popup .list-cell{
+
+    -fx-background-color:white;
+
+    -fx-padding:8 10;
+}
+
+.product-toolbar .combo-box-popup .list-cell:hover{
+
+    -fx-background-color:#eff6ff;
+}
+
+.product-toolbar .combo-box-popup .list-cell:selected{
+
+    -fx-background-color:#2563eb;
+
+    -fx-text-fill:white;
+}
+
+/* ==========================================================
+   ADD BUTTON
+========================================================== */
+
+.product-add-btn{
+
+    -fx-background-color:#2563eb;
+
+    -fx-background-radius:10;
+
+    -fx-text-fill:white;
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:bold;
+
+    -fx-padding:10 22;
+
+    -fx-cursor:hand;
+}
+
+.product-add-btn:hover{
+
+    -fx-background-color:#1d4ed8;
+}
+
+.product-add-btn:pressed{
+
+    -fx-background-color:#1e40af;
+}
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+.product-toolbar .scroll-bar{
+
+    -fx-background-color:transparent;
+}

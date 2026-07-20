@@ -104,6 +104,11 @@
 			<version>21</version>
 		</dependency>
 
+		<dependency>
+			<groupId>com.example.erp</groupId>
+			<artifactId>ERP</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
 	</dependencies>
 
 	<build>

@@ -1,0 +1,160 @@
+/* ==========================================================
+   PRODUCT TABLE
+========================================================== */
+
+.product-table-pane{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:16;
+
+    -fx-border-radius:16;
+
+    -fx-border-color:#e5e7eb;
+
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,.08),12,0,0,3);
+
+    -fx-padding:0;
+}
+
+/* ==========================================================
+   TABLE VIEW
+========================================================== */
+
+.product-table{
+
+    -fx-background-color:white;
+
+    -fx-background-radius:16;
+
+    -fx-border-color:transparent;
+
+    -fx-table-cell-border-color:#eef2f7;
+}
+
+/* viewport */
+
+.product-table .virtual-flow{
+
+    -fx-background-color:white;
+}
+
+.product-table .viewport{
+
+    -fx-background-color:white;
+}
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.product-table .column-header-background{
+
+    -fx-background-color:#f8fafc;
+
+    -fx-background-radius:16 16 0 0;
+
+    -fx-border-color:#e5e7eb;
+
+    -fx-border-width:0 0 1 0;
+}
+
+.product-table .column-header{
+
+    -fx-background-color:transparent;
+
+    -fx-padding:14 10;
+}
+
+.product-table .column-header .label{
+
+    -fx-font-size:13px;
+
+    -fx-font-weight:bold;
+
+    -fx-text-fill:#334155;
+}
+
+/* ==========================================================
+   ROW
+========================================================== */
+
+.product-table .table-row-cell{
+
+    -fx-background-color:white;
+
+    -fx-border-color:#f1f5f9;
+
+    -fx-border-width:0 0 1 0;
+
+    -fx-cell-size:42;
+}
+
+.product-table .table-row-cell:hover{
+
+    -fx-background-color:#f8fafc;
+}
+
+.product-table .table-row-cell:selected{
+
+    -fx-background-color:#dbeafe;
+}
+
+/* ==========================================================
+   CELL
+========================================================== */
+
+.product-table .table-cell{
+
+    -fx-font-size:13px;
+
+    -fx-text-fill:#1e293b;
+
+    -fx-padding:0 10;
+}
+
+/* ==========================================================
+   PLACEHOLDER
+========================================================== */
+
+.product-table .placeholder .label{
+
+    -fx-font-size:14px;
+
+    -fx-text-fill:#94a3b8;
+}
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+.product-table .scroll-bar:vertical,
+.product-table .scroll-bar:horizontal{
+
+    -fx-background-color:transparent;
+}
+
+.product-table .thumb{
+
+    -fx-background-color:#cbd5e1;
+
+    -fx-background-radius:20;
+}
+
+.product-table .thumb:hover{
+
+    -fx-background-color:#94a3b8;
+}
+
+.product-table .track{
+
+    -fx-background-color:transparent;
+}
+
+.product-table .increment-button,
+.product-table .decrement-button{
+
+    -fx-background-color:transparent;
+
+    -fx-padding:0;
+}
